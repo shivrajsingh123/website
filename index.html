@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habitat Corbett Plots | Own Your Private Corbett Escape</title>
+  <style>
+    :root {
+      --deep: #06110e;
+      --forest: #0b241b;
+      --forest-2: #123727;
+      --leaf: #8cc63f;
+      --gold: #d8b86f;
+      --gold-2: #fff0b8;
+      --cream: #fff4dc;
+      --white: #ffffff;
+      --text: #f8f1e4;
+      --muted: rgba(255, 244, 220, 0.78);
+      --glass: rgba(255, 255, 255, 0.08);
+      --danger: #d44332;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: var(--deep);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(140,198,63,0.28), transparent 31%),
+        radial-gradient(circle at 82% 16%, rgba(216,184,111,0.20), transparent 34%),
+        linear-gradient(180deg, #071613 0%, #0c241b 50%, #04100d 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.54), transparent 44%, rgba(0,0,0,0.28)),
+        linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.68));
+      pointer-events: none;
+    }
+
+    .moon {
+      position: absolute;
+      width: clamp(100px, 12vw, 170px);
+      aspect-ratio: 1;
+      right: 8vw;
+      top: 9vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,244,220,0.98), rgba(255,244,220,0.22) 60%, transparent 72%);
+      animation: moonGlow 5s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes moonGlow {
+      from { opacity: 0.62; transform: scale(1); }
+      to { opacity: 0.92; transform: scale(1.06); }
+    }
+
+    .mist {
+      position: absolute;
+      inset: -12%;
+      z-index: 2;
+      pointer-events: none;
+      filter: blur(14px);
+      opacity: 0.82;
+      background:
+        radial-gradient(ellipse at 10% 72%, rgba(255,255,255,0.12), transparent 38%),
+        radial-gradient(ellipse at 60% 78%, rgba(255,255,255,0.13), transparent 42%),
+        radial-gradient(ellipse at 90% 58%, rgba(255,255,255,0.10), transparent 36%);
+      animation: mistMove 14s linear infinite alternate;
+    }
+
+    @keyframes mistMove {
+      from { transform: translateX(-5vw) translateY(0); }
+      to { transform: translateX(6vw) translateY(-3vh); }
+    }
+
+    .trees {
+      position: absolute;
+      left: -6vw;
+      right: -6vw;
+      bottom: -2px;
+      background-repeat: repeat-x;
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+
+    .trees-back {
+      height: 58vh;
+      opacity: 0.42;
+      filter: blur(2px);
+      z-index: 1;
+      animation: forestWind 6s ease-in-out infinite alternate;
+      background-size: 280px 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='440' viewBox='0 0 280 440'%3E%3Cpath fill='%230b2a1f' d='M20 440h18V190L0 258h28L2 312h32v128zM82 440h24V120L42 230h45l-50 86h55v124zM160 440h28V72l-78 148h55l-62 102h68v118zM242 440h20V155l-56 90h42l-47 74h48v121z'/%3E%3C/svg%3E");
+    }
+
+    .trees-front {
+      height: 49vh;
+      z-index: 5;
+      opacity: 0.98;
+      animation: forestWind 4.2s ease-in-out infinite alternate;
+      background-size: 280px 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='440' viewBox='0 0 280 440'%3E%3Cpath fill='%2307110e' d='M16 440h22V178L0 252h29L5 304h34v136zM86 440h27V106L39 226h51l-56 91h60v123zM164 440h34V58l-84 160h59l-66 108h72v114zM242 440h25V142l-61 98h44l-48 80h52v120z'/%3E%3C/svg%3E");
+    }
+
+    @keyframes forestWind {
+      from { transform: skewX(-1deg) translateX(-1vw); }
+      to { transform: skewX(1.6deg) translateX(1vw); }
+    }
+
+    .brand {
+      position: absolute;
+      top: 26px;
+      left: 28px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 3px;
+      font-weight: 900;
+      font-size: 14px;
+      color: white;
+      text-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+
+    .brand-mark { width: 50px; height: 38px; position: relative; }
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      border-left: 8px solid var(--leaf);
+      border-top: 8px solid var(--leaf);
+      transform: rotate(45deg);
+      top: 4px;
+    }
+    .brand-mark::before { left: 0; }
+    .brand-mark::after { left: 18px; }
+
+    .sound-btn {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      z-index: 12;
+      border: 1px solid rgba(255,255,255,0.34);
+      background: rgba(0,0,0,0.32);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 42px rgba(0,0,0,0.32);
+      transition: 0.3s ease;
+      font-weight: 800;
+    }
+    .sound-btn:hover { transform: translateY(-2px); background: rgba(216,184,111,0.22); }
+
+    .hero-content {
+      position: relative;
+      z-index: 8;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 112px 24px 154px;
+    }
+    .hero-box { width: min(1160px, 100%); }
+
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(216,184,111,0.13);
+      border: 1px solid rgba(216,184,111,0.35);
+      color: var(--gold-2);
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      font-size: clamp(11px, 1.1vw, 13px);
+      margin-bottom: 22px;
+      animation: fadeUp 0.9s ease both, badgePulse 2.4s ease-in-out infinite;
+      backdrop-filter: blur(10px);
+    }
+    .availability-badge::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--leaf);
+      box-shadow: 0 0 18px rgba(140,198,63,0.8);
+    }
+    @keyframes badgePulse {
+      0%,100% { box-shadow: 0 0 0 rgba(216,184,111,0); }
+      50% { box-shadow: 0 0 34px rgba(216,184,111,0.18); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      color: var(--gold);
+      font-size: clamp(11px, 1.1vw, 15px);
+      margin-bottom: 22px;
+      animation: fadeUp 1s ease both;
+    }
+    .eyebrow::before,
+    .eyebrow::after { content: ""; width: 42px; height: 1px; background: var(--gold); opacity: 0.75; }
+
+    h1 {
+      font-size: clamp(44px, 8.6vw, 132px);
+      line-height: 0.88;
+      letter-spacing: clamp(-5px, -0.4vw, -2px);
+      text-transform: uppercase;
+      text-shadow: 0 32px 90px rgba(0,0,0,0.82);
+      animation: titleReveal 1.35s ease both;
+    }
+    h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.4px rgba(255,244,220,0.76);
+      text-shadow: none;
+    }
+
+    .hero-copy {
+      max-width: 850px;
+      margin: 26px auto 34px;
+      font-size: clamp(18px, 2.1vw, 27px);
+      line-height: 1.5;
+      color: var(--muted);
+      animation: fadeUp 1.15s ease 0.3s both;
+    }
+
+    .hero-triggers {
+      width: min(980px, 100%);
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      animation: fadeUp 1.15s ease 0.42s both;
+    }
+    .trigger-pill {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.07);
+      padding: 14px 16px;
+      border-radius: 20px;
+      font-weight: 900;
+      color: rgba(255,244,220,0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .cta-row { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; animation: fadeUp 1.15s ease 0.55s both; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      text-decoration: none;
+      color: #071613;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      padding: 16px 26px;
+      border-radius: 999px;
+      font-weight: 950;
+      letter-spacing: 0.5px;
+      box-shadow: 0 18px 60px rgba(216,184,111,0.34);
+      transition: 0.3s ease;
+    }
+    .btn.secondary { color: var(--cream); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); box-shadow: none; backdrop-filter: blur(14px); }
+    .btn:hover { transform: translateY(-4px) scale(1.02); }
+
+    @keyframes titleReveal { from { opacity: 0; transform: translateY(34px) scale(0.97); filter: blur(12px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+    .leaf { position: absolute; width: 20px; height: 12px; z-index: 7; background: linear-gradient(90deg, #a6d26b, #4f813b); border-radius: 100% 0 100% 0; opacity: 0.8; animation: leafFly linear infinite; box-shadow: 0 0 12px rgba(140,198,63,0.34); pointer-events: none; }
+    @keyframes leafFly { 0% { transform: translate(-12vw, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 100% { transform: translate(115vw, -42vh) rotate(720deg); opacity: 0; } }
+
+    .animal { position: absolute; pointer-events: none; z-index: 6; filter: drop-shadow(0 18px 28px rgba(0,0,0,0.78)); }
+    .tiger-main { width: min(560px, 70vw); left: 50%; bottom: 8.5vh; transform: translateX(-50%); opacity: 0.72; animation: tigerBreath 5s ease-in-out infinite alternate; }
+    @keyframes tigerBreath { from { transform: translateX(-51%) translateY(0) scale(1); } to { transform: translateX(-49%) translateY(-7px) scale(1.015); } }
+    .deer { width: 132px; left: -160px; bottom: 22vh; opacity: 0.62; animation: deerRun 18s linear infinite; z-index: 4; }
+    @keyframes deerRun { 0% { transform: translateX(0) scaleX(1); opacity: 0; } 8% { opacity: 0.62; } 82% { opacity: 0.62; } 100% { transform: translateX(120vw) scaleX(1); opacity: 0; } }
+    .bird { width: 72px; right: -90px; top: 24vh; opacity: 0.72; animation: birdFly 16s linear infinite; z-index: 7; }
+    .bird.two { top: 32vh; animation-delay: 4s; animation-duration: 20s; transform: scale(0.75); opacity: 0.55; }
+    @keyframes birdFly { 0% { transform: translateX(0) translateY(0); opacity: 0; } 12% { opacity: 0.72; } 50% { transform: translateX(-55vw) translateY(-5vh); } 100% { transform: translateX(-115vw) translateY(2vh); opacity: 0; } }
+
+    .roar-ring { position: absolute; z-index: 7; left: 50%; bottom: 30vh; width: 70px; height: 70px; border-radius: 50%; border: 1px solid rgba(216,184,111,0.5); transform: translateX(-50%); opacity: 0; pointer-events: none; }
+    body.roaring .roar-ring { animation: roarPulse 1.35s ease-out 3; }
+    body.roaring .hero { animation: cinematicShake 0.2s linear 6; }
+    body.roaring .tiger-main { animation: tigerRoar 1.2s ease-in-out 2; }
+    @keyframes roarPulse { 0% { opacity: 0.92; transform: translateX(-50%) scale(0.3); } 100% { opacity: 0; transform: translateX(-50%) scale(7); } }
+    @keyframes tigerRoar { 0%,100% { transform: translateX(-50%) scale(1); } 45% { transform: translateX(-50%) scale(1.05) translateY(-8px); } }
+    @keyframes cinematicShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(2px); } 50% { transform: translateX(-2px); } 75% { transform: translateX(1px); } }
+
+    .section { position: relative; padding: clamp(74px, 8vw, 116px) 7vw; background: #fff8e9; color: #10251e; overflow: hidden; }
+    .section.dark { background: linear-gradient(rgba(7,22,19,0.91), rgba(7,22,19,0.97)), radial-gradient(circle at 50% 20%, rgba(140,198,63,0.2), transparent 40%); color: var(--text); }
+    .content-wrap { width: min(1180px, 100%); margin: 0 auto; }
+    .section-title { font-size: clamp(36px, 5.8vw, 82px); line-height: 0.96; letter-spacing: -2px; margin-bottom: 24px; max-width: 980px; }
+    .section-title em { color: var(--gold); font-style: normal; }
+    .lead { max-width: 900px; font-size: clamp(17px, 1.8vw, 24px); line-height: 1.65; opacity: 0.86; margin-bottom: 34px; }
+
+    .dream-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: stretch; }
+    .dream-panel { min-height: 460px; border-radius: 38px; position: relative; overflow: hidden; background: linear-gradient(145deg, #17422f, #071613); border: 1px solid rgba(216,184,111,0.18); box-shadow: 0 32px 100px rgba(0,0,0,0.22); }
+    .dream-panel::before { content: ""; position: absolute; inset: 0; opacity: 0.30; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='420' viewBox='0 0 280 420'%3E%3Cpath fill='%23ffffff' fill-opacity='.18' d='M16 420h22V170L0 250h30L6 300h34v120zM88 420h26V105L42 226h50l-55 86h60v108zM166 420h32V60l-82 154h57l-65 104h70v102zM244 420h22V145l-58 94h42l-47 76h50v105z'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: bottom; background-size: 260px 100%; animation: forestWind 4.8s ease-in-out infinite alternate; }
+    .villa-silhouette { position: absolute; left: 8%; right: 8%; bottom: 80px; height: 160px; z-index: 2; border-radius: 24px 24px 10px 10px; background: linear-gradient(180deg, rgba(255,244,220,0.92), rgba(216,184,111,0.68)); clip-path: polygon(0 42%, 16% 42%, 16% 28%, 34% 28%, 34% 42%, 100% 42%, 100% 100%, 0 100%); box-shadow: 0 24px 80px rgba(0,0,0,0.28); }
+    .villa-silhouette::before { content: ""; position: absolute; left: 18%; top: 48%; width: 20%; height: 28%; background: rgba(7,22,19,0.75); border-radius: 8px; box-shadow: 130px 0 0 rgba(7,22,19,0.75), 260px 0 0 rgba(7,22,19,0.75); }
+    .family-moment { position: absolute; left: 30px; right: 30px; bottom: 30px; z-index: 3; color: white; }
+    .family-moment strong { display: block; font-size: clamp(30px, 4vw, 58px); line-height: 0.95; color: var(--gold); margin-bottom: 12px; }
+
+    .moment-list { display: grid; gap: 16px; }
+    .moment { padding: 26px; border-radius: 28px; background: white; border: 1px solid rgba(16,37,30,0.08); box-shadow: 0 24px 80px rgba(16,37,30,0.08); }
+    .moment small { display: block; color: #7c6a35; letter-spacing: 2.4px; font-weight: 950; text-transform: uppercase; margin-bottom: 10px; }
+    .moment h3 { font-size: clamp(23px, 2.2vw, 32px); line-height: 1.08; margin-bottom: 8px; }
+    .moment p { opacity: 0.76; line-height: 1.55; }
+
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+    .card { padding: 28px; border-radius: 28px; background: rgba(255,255,255,0.78); border: 1px solid rgba(16,37,30,0.10); min-height: 190px; box-shadow: 0 24px 80px rgba(16,37,30,0.08); transition: 0.35s ease; }
+    .dark .card { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.13); box-shadow: 0 24px 80px rgba(0,0,0,0.24); }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 32px 90px rgba(140,198,63,0.18); }
+    .card small { display: block; color: var(--gold); letter-spacing: 2.5px; font-weight: 950; margin-bottom: 17px; text-transform: uppercase; }
+    .card h3 { font-size: clamp(22px, 2vw, 28px); margin-bottom: 12px; line-height: 1.1; }
+    .card p { line-height: 1.55; opacity: 0.78; }
+
+    .proof-strip { margin-top: 38px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .proof { padding: 24px; border-radius: 28px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.13); min-height: 150px; }
+    .proof strong { display: block; color: var(--gold); font-size: clamp(28px, 4vw, 52px); line-height: 0.95; margin-bottom: 12px; }
+    .proof span { display: block; opacity: 0.78; line-height: 1.45; font-weight: 800; }
+
+    .plot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+    .plot-card { position: relative; overflow: hidden; padding: 36px; border-radius: 34px; min-height: 270px; background: linear-gradient(145deg, rgba(13,42,32,0.98), rgba(4,18,15,0.95)), radial-gradient(circle at 80% 20%, rgba(216,184,111,0.22), transparent 35%); color: white; border: 1px solid rgba(216,184,111,0.25); box-shadow: 0 30px 90px rgba(0,0,0,0.22); transition: 0.35s ease; }
+    .plot-card:hover { transform: translateY(-8px); }
+    .plot-card::after { content: ""; position: absolute; width: 190px; height: 190px; right: -70px; bottom: -70px; border-radius: 50%; background: rgba(140,198,63,0.16); filter: blur(8px); }
+    .plot-card h3 { position: relative; z-index: 2; font-size: clamp(54px, 7vw, 96px); margin-bottom: 8px; color: var(--gold); }
+    .plot-card p { position: relative; z-index: 2; font-size: 21px; opacity: 0.86; line-height: 1.45; }
+    .plot-card .fit { position: relative; z-index: 2; display: inline-block; margin-top: 24px; padding: 10px 13px; border-radius: 999px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14); font-weight: 900; color: var(--gold-2); }
+
+    .route-card { margin-top: 34px; border-radius: 34px; padding: 34px; background: #0b1e18; color: white; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 30px 80px rgba(0,0,0,0.24); }
+    .route-card h3 { font-size: clamp(26px, 3vw, 42px); color: var(--gold); margin-bottom: 8px; }
+    .route-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
+    .stop { position: relative; padding: 18px 14px; border-radius: 20px; text-align: center; font-weight: 800; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); min-height: 72px; display: grid; place-items: center; }
+    .stop::before { content: ""; width: 12px; height: 12px; background: var(--danger); border-radius: 50%; box-shadow: 0 0 18px rgba(212,67,50,0.75); margin-bottom: 8px; }
+
+    .urgency-band { margin-top: 48px; padding: 34px; border-radius: 34px; background: linear-gradient(135deg, rgba(216,184,111,0.17), rgba(140,198,63,0.08)); border: 1px solid rgba(216,184,111,0.28); display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; }
+    .urgency-band h3 { font-size: clamp(30px, 4vw, 54px); line-height: 0.98; color: var(--gold); }
+    .urgency-band p { opacity: 0.82; line-height: 1.6; margin-top: 12px; }
+    .count-card { padding: 26px; border-radius: 28px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.14); text-align: center; }
+    .count-card strong { display: block; font-size: clamp(42px, 6vw, 76px); color: var(--gold-2); line-height: 0.9; }
+    .count-card span { display: block; margin-top: 12px; font-weight: 900; opacity: 0.84; }
+
+    .final { min-height: 92svh; display: grid; place-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.88)), radial-gradient(circle at 50% 25%, rgba(140,198,63,0.25), transparent 35%), #071613; padding: 110px 24px 74px; position: relative; overflow: hidden; }
+    .final .content-wrap { position: relative; z-index: 3; }
+    .final h2 { font-size: clamp(42px, 7.8vw, 112px); max-width: 1140px; line-height: 0.95; margin: 0 auto 24px; letter-spacing: -3px; }
+    .final p { font-size: clamp(18px, 2vw, 25px); max-width: 780px; margin: 0 auto 30px; color: var(--muted); line-height: 1.55; }
+    .footer-brand { margin-top: 42px; display: grid; gap: 10px; color: rgba(255,244,220,0.78); font-weight: 800; }
+    .footer-brand .site { color: var(--gold); letter-spacing: 3px; text-transform: uppercase; }
+    .micro-note { margin-top: 18px; font-size: 12px; opacity: 0.52; line-height: 1.5; max-width: 780px; margin-left: auto; margin-right: auto; }
+
+    .contact-panel {
+      margin: 34px auto 0;
+      width: min(980px, 100%);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .contact-card {
+      padding: 20px 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(216,184,111,0.24);
+      color: rgba(255,244,220,0.86);
+      backdrop-filter: blur(14px);
+      text-align: left;
+    }
+
+    .contact-card small {
+      display: block;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 950;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+
+    .contact-card strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: 0.9s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero-triggers, .proof-strip, .contact-panel { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dream-grid, .urgency-band { grid-template-columns: 1fr; }
+      .plot-grid { grid-template-columns: 1fr; }
+      .route-line { grid-template-columns: repeat(2, 1fr); }
+      .tiger-main { width: min(520px, 86vw); bottom: 7vh; }
+      h1 { letter-spacing: -3px; }
+    }
+
+    @media (max-width: 640px) {
+      .brand { top: 18px; left: 18px; font-size: 12px; letter-spacing: 2px; }
+      .brand-mark { width: 42px; transform: scale(0.86); transform-origin: left center; }
+      .sound-btn { top: auto; right: 16px; bottom: 18px; padding: 11px 14px; z-index: 20; }
+      .hero-content { padding: 150px 18px 132px; align-items: flex-start; }
+      .eyebrow { letter-spacing: 3px; gap: 8px; }
+      .eyebrow::before, .eyebrow::after { width: 22px; }
+      .hero-copy { margin-top: 22px; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .section { padding: 72px 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .route-line { grid-template-columns: 1fr; }
+      .dream-panel { min-height: 370px; }
+      .deer { bottom: 19vh; width: 105px; }
+      .bird { top: 20vh; width: 58px; }
+      .tiger-main { bottom: 10vh; opacity: 0.62; }
+      .final { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" id="top">
+    <div class="moon"></div>
+    <div class="mist"></div>
+    <div class="trees trees-back"></div>
+    <div class="trees trees-front"></div>
+
+    <div class="leaf" style="top:74%; left:-8%; animation-duration:9s; animation-delay:0s"></div>
+    <div class="leaf" style="top:66%; left:-10%; animation-duration:12s; animation-delay:1s"></div>
+    <div class="leaf" style="top:82%; left:-12%; animation-duration:10s; animation-delay:2.4s"></div>
+    <div class="leaf" style="top:58%; left:-7%; animation-duration:14s; animation-delay:3.2s"></div>
+    <div class="leaf" style="top:88%; left:-15%; animation-duration:11s; animation-delay:4.4s"></div>
+
+    <button class="sound-btn" onclick="playForestExperience()">▶ Sound On</button>
+
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>JKG BUILDERS</div>
+    </div>
+
+    <svg class="animal bird" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 35 C30 10 48 12 60 34 C72 12 92 10 110 35 C88 24 74 27 60 44 C46 27 32 24 10 35Z" fill="rgba(255,244,220,0.78)"/></svg>
+    <svg class="animal bird two" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 35 C30 10 48 12 60 34 C72 12 92 10 110 35 C88 24 74 27 60 44 C46 27 32 24 10 35Z" fill="rgba(255,244,220,0.72)"/></svg>
+
+    <svg class="animal deer" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M42 62 C58 35 106 34 127 56 C139 69 128 87 102 82 C78 78 60 84 42 62Z" fill="rgba(216,184,111,0.58)"/>
+      <path d="M126 55 C142 42 159 45 166 58 C151 55 143 61 132 72Z" fill="rgba(216,184,111,0.58)"/>
+      <circle cx="154" cy="55" r="3" fill="#fff4dc"/>
+      <path d="M150 45 L145 25 M156 45 L166 25" stroke="rgba(216,184,111,0.78)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M64 78 L55 112 M92 80 L92 114 M116 78 L126 112" stroke="rgba(216,184,111,0.58)" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="animal tiger-main" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M96 162 C146 70 306 58 418 96 C486 119 558 99 648 116 C746 135 812 88 856 118 C880 134 872 169 838 174 C764 183 735 211 642 204 C512 194 448 184 310 209 C205 228 128 212 96 162Z" fill="rgba(0,0,0,0.86)"/>
+      <path d="M178 158 C202 120 244 105 290 108" stroke="rgba(216,184,111,0.52)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M366 102 C357 132 351 159 344 198" stroke="rgba(216,184,111,0.44)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M506 111 C494 142 488 170 484 204" stroke="rgba(216,184,111,0.44)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M652 118 C644 150 638 176 634 207" stroke="rgba(216,184,111,0.44)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M130 150 C88 118 70 78 92 54 C119 25 155 66 158 102" fill="rgba(0,0,0,0.9)"/>
+      <circle cx="119" cy="69" r="5" fill="#d8b86f"/>
+      <path d="M95 55 L78 22 L123 45" fill="rgba(0,0,0,0.9)"/>
+      <path d="M152 61 L168 27 L178 77" fill="rgba(0,0,0,0.9)"/>
+      <path d="M790 120 C838 90 872 74 895 45" stroke="rgba(0,0,0,0.86)" stroke-width="22" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="roar-ring"></div>
+
+    <section class="hero-content">
+      <div class="hero-box">
+        <div class="availability-badge">Second-home plots near Corbett</div>
+        <p class="eyebrow">Habitat Corbett Plots</p>
+        <h1>Before Corbett Gets Crowded <span>Own Your Quiet Corner</span></h1>
+        <p class="hero-copy">Your second home near Corbett — a private plotted address where weekends become family memories, holidays feel effortless and every visit brings you back to your own place.</p>
+        <div class="hero-triggers">
+          <div class="trigger-pill">Second home near Corbett</div>
+          <div class="trigger-pill">Weekend escape from Delhi/NCR</div>
+          <div class="trigger-pill">Holiday home + homestay potential</div>
+        </div>
+        <div class="cta-row">
+          <a href="#dream" class="btn">Imagine Your Plot</a>
+          <a href="#plots" class="btn secondary">Check Plot Sizes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="section reveal" id="dream">
+    <div class="content-wrap dream-grid">
+      <div class="dream-panel">
+        <div class="villa-silhouette"></div>
+        <div class="family-moment">
+          <strong>Your villa. Your lawn. Your Corbett mornings.</strong>
+          <p>No hotel check-ins. No crowded lobbies. Just your own private escape.</p>
+        </div>
+      </div>
+      <div class="moment-list">
+        <div class="moment"><small>Morning</small><h3>Tea in mist, not traffic.</h3><p>Wake up to clean air, birdsong and the kind of silence cities cannot give.</p></div>
+        <div class="moment"><small>Family</small><h3>A place your children remember.</h3><p>Open space, weekend drives, bonfire evenings and memories that feel like a family tradition.</p></div>
+        <div class="moment"><small>Ownership</small><h3>Stop renting the experience.</h3><p>Every Corbett trip can become a return to your own address, not another resort invoice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark reveal">
+    <div class="content-wrap">
+      <h2 class="section-title">The destination already has demand. Now imagine owning land around it.</h2>
+      <p class="lead">Habitat Corbett Plots places you near the Corbett tourism belt, with access to nature experiences, river routes, spiritual landmarks and the wider Kumaon travel circuit.</p>
+      <div class="proof-strip">
+        <div class="proof"><strong>3–4 hr</strong><span>drive from Delhi/NCR via strong road connectivity</span></div>
+        <div class="proof"><strong>20–60 km</strong><span>access to popular travel and spiritual destinations</span></div>
+        <div class="proof"><strong>100–200</strong><span>sq. yard plot options for different ownership dreams</span></div>
+        <div class="proof"><strong>Rare</strong><span>nature-led plotted address near a tourism belt</span></div>
+      </div>
+      <div class="route-card">
+        <h3>Your road from city rush to forest calm</h3>
+        <p style="opacity:.75; line-height:1.6;">Delhi/NCR → Ghaziabad → Hapur → Moradabad → Kashipur → Ramnagar → Habitat Corbett</p>
+        <div class="route-line">
+          <div class="stop">Delhi/NCR</div>
+          <div class="stop">Moradabad</div>
+          <div class="stop">Kashipur</div>
+          <div class="stop">Habitat Corbett</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="plots">
+    <div class="content-wrap">
+      <h2 class="section-title">Choose the plot for your second home story.</h2>
+      <p class="lead">Whether you dream of a compact weekend cottage, a family villa or a future holiday-stay concept, Habitat Corbett gives you plot choices designed around second-home ownership.</p>
+      <div class="plot-grid">
+        <div class="plot-card"><h3>100</h3><p>Sq. Yards Plot</p><span class="fit">Smart second-home start</span></div>
+        <div class="plot-card"><h3>150</h3><p>Sq. Yards Plot</p><span class="fit">Balanced villa lifestyle</span></div>
+        <div class="plot-card"><h3>200</h3><p>Sq. Yards Plot</p><span class="fit">Spacious family retreat</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark reveal">
+    <div class="content-wrap">
+      <h2 class="section-title">Your heart wants peace. Your mind wants a smart location.</h2>
+      <p class="lead">That is the power of a destination-led plot: emotional value today, practical possibilities tomorrow.</p>
+      <div class="cards">
+        <div class="card"><small>Lifestyle</small><h3>Your Second Home</h3><p>Build a private getaway where your family can escape whenever the city gets too loud.</p></div>
+        <div class="card"><small>Possibility</small><h3>Homestay Potential</h3><p>Create a future stay concept for travelers looking for Corbett-side experiences, subject to permissions.</p></div>
+        <div class="card"><small>Demand</small><h3>Weekend Tourism Pull</h3><p>Corbett, Kumaon and spiritual circuits keep the region naturally attractive to visitors.</p></div>
+        <div class="card"><small>Scarcity</small><h3>Limited Nature Addresses</h3><p>Open plotted land near destination zones does not remain ordinary forever.</p></div>
+      </div>
+      <div class="urgency-band">
+        <div>
+          <h3>Plots like these are not bought only with money. They are bought with timing.</h3>
+          <p>Today it is a quiet opportunity. Tomorrow, more buyers may be searching for the same peaceful Corbett-side address.</p>
+        </div>
+        <div class="count-card"><strong>Now</strong><span>is when preferred choices are easiest to make</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final reveal">
+    <div class="mist"></div>
+    <div class="content-wrap">
+      <h2>Do not just visit Corbett. Belong here.</h2>
+      <p>Habitat Corbett Plots by JKG Builders — your second home gateway to nature, family time and future possibilities near one of India’s most loved wildlife destinations.</p>
+      <div class="cta-row">
+        <a class="btn" href="#top">Replay Experience</a>
+        <a class="btn secondary" href="https://www.jkgbuilders.in" target="_blank" rel="noreferrer">Book Site Visit</a>
+      </div>
+      <div class="contact-panel">
+        <div class="contact-card"><small>Website</small><strong>www.jkgbuilders.in</strong></div>
+        <div class="contact-card"><small>Site Office</small><strong>Habitat Corbett Plots, Rajputana College Road, Pratappur, Kashipur</strong></div>
+        <div class="contact-card"><small>Corporate Office</small><strong>GF 10, B-41, Sector 63, Noida, near Sector 62 Metro Station</strong></div>
+      </div>
+      <div class="footer-brand">
+        <span class="site">JKG Builders</span>
+        <span>The Name You Can Trust</span>
+      </div>
+      <div class="micro-note">Availability, pricing, approvals, specifications and usage permissions should be confirmed directly with the developer before booking.</div>
+    </div>
+  </section>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.16 });
+    reveals.forEach(el => observer.observe(el));
+
+    function playForestExperience() {
+      document.body.classList.add('roaring');
+      setTimeout(() => document.body.classList.remove('roaring'), 2300);
+
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioContext();
+      const master = ctx.createGain();
+      master.gain.value = 0.48;
+      master.connect(ctx.destination);
+
+      createWind(ctx, master);
+      createRoar(ctx, master);
+      createBirds(ctx, master, 0.1);
+      createBirds(ctx, master, 0.55);
+      createForestPulse(ctx, master);
+    }
+
+    function createWind(ctx, master) {
+      const duration = 4.5;
+      const bufferSize = ctx.sampleRate * duration;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(760, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + duration);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.13, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.015, ctx.currentTime + duration);
+      noise.connect(filter).connect(gain).connect(master);
+      noise.start();
+    }
+
+    function createRoar(ctx, master) {
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const osc3 = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc1.type = 'sawtooth'; osc2.type = 'triangle'; osc3.type = 'square';
+      osc1.frequency.setValueAtTime(86, ctx.currentTime + 0.18);
+      osc1.frequency.exponentialRampToValueAtTime(36, ctx.currentTime + 1.45);
+      osc2.frequency.setValueAtTime(54, ctx.currentTime + 0.18);
+      osc2.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 1.45);
+      osc3.frequency.setValueAtTime(42, ctx.currentTime + 0.25);
+      osc3.frequency.exponentialRampToValueAtTime(28, ctx.currentTime + 1.55);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(310, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(170, ctx.currentTime + 1.8);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.05);
+      osc1.connect(filter); osc2.connect(filter); osc3.connect(filter);
+      filter.connect(gain).connect(master);
+      osc1.start(ctx.currentTime + 0.18); osc2.start(ctx.currentTime + 0.18); osc3.start(ctx.currentTime + 0.25);
+      osc1.stop(ctx.currentTime + 2.1); osc2.stop(ctx.currentTime + 2.1); osc3.stop(ctx.currentTime + 2.1);
+    }
+
+    function createBirds(ctx, master, delay) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1200, ctx.currentTime + delay);
+      osc.frequency.exponentialRampToValueAtTime(2200, ctx.currentTime + delay + 0.12);
+      osc.frequency.exponentialRampToValueAtTime(1300, ctx.currentTime + delay + 0.24);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + delay + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + 0.28);
+      osc.connect(gain).connect(master);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + 0.32);
+    }
+
+    function createForestPulse(ctx, master) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(96, ctx.currentTime + 0.05);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
+      osc.connect(gain).connect(master);
+      osc.start(ctx.currentTime + 0.05);
+      osc.stop(ctx.currentTime + 1.15);
+    }
+  </script>
+</body>
+</html>
